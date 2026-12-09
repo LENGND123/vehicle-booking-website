@@ -15,6 +15,7 @@ function RegisterForm() {
     email: "",
     phone: "",
     password: "",
+    adminSetupToken: "",
     role: params.get("role") === "driver" ? "driver" : "user",
   });
   const [error, setError] = useState("");
@@ -113,6 +114,12 @@ function RegisterForm() {
             required
           />
         </label>
+        {params.get("role") === "admin" && (
+          <label className="block space-y-1.5 text-sm font-medium text-gray-700">
+            Admin setup token
+            <input className="input" type="password" autoComplete="off" value={form.adminSetupToken} onChange={set("adminSetupToken")} required />
+          </label>
+        )}
         {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>}
         <button className="btn-primary w-full rounded-full py-3" disabled={busy}>
           {busy ? "Creating your account…" : "Create account"}
