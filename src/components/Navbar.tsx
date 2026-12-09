@@ -44,6 +44,7 @@ export default function Navbar() {
             RYDE<span className="text-green-400">X</span>
           </Link>
           <div className="flex flex-1 flex-wrap items-center gap-4 text-sm">
+            <Link href="/tutorials" className={pathname === "/tutorials" ? "font-semibold text-white" : "text-gray-400 transition hover:text-white"}>Video guides</Link>
             {user &&
               LINKS[user.role].map((l) => (
                 <Link
