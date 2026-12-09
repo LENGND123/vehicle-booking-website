@@ -5,7 +5,7 @@ import { COOKIE_NAME, cookieOptions, signSession } from "@/lib/auth";
 import { User } from "@/models/User";
 
 export const POST = handler(async (req) => {
-  const { name, email, phone, password, role } = await req.json();
+  const { name, email, phone, password, role, adminSetupToken } = await req.json();
   if (!name?.trim() || !email?.trim() || !password) throw new HttpError(400, "Name, email and password are required");
   if (String(password).length < 6) throw new HttpError(400, "Password must be at least 6 characters");
 
@@ -13,6 +13,9 @@ export const POST = handler(async (req) => {
   if (await User.exists({ email: normalized })) throw new HttpError(409, "An account with this email already exists");
 
   const isAdmin = !!process.env.ADMIN_EMAIL && normalized === process.env.ADMIN_EMAIL.toLowerCase();
+  if (isAdmin && (!process.env.ADMIN_SETUP_TOKEN || adminSetupToken !== process.env.ADMIN_SETUP_TOKEN)) {
+    throw new HttpError(403, "Admin setup token required");
+  }
   const user = await User.create({
     name,
     email: normalized,
