@@ -57,11 +57,11 @@ npm run dev
 Open http://localhost:3000.
 
 - With `MONGODB_URI` empty, a local MongoDB starts automatically and keeps its data in `.data/` (development only).
-- Register with the email in `ADMIN_EMAIL` to become the admin.
+- To create the first admin, set `ADMIN_EMAIL` and `ADMIN_SETUP_TOKEN`, then register at `/register?role=admin` with that email and token. Keep the token private.
 
 ### Try the whole flow
 1. Register a **driver** → add vehicle → *Start Video KYC*.
-2. In another browser (or incognito), register with `ADMIN_EMAIL` → Admin → *Join call* → tick the checklist → **Approve**.
+2. In another browser (or incognito), register at `/register?role=admin` with `ADMIN_EMAIL` and `ADMIN_SETUP_TOKEN` → Admin → *Join call* → tick the checklist → **Approve**.
 3. Driver → go online.
 4. In a third browser, register a **rider** → book a ride of the same vehicle type.
 5. Driver accepts → *Simulate drive* moves the car on the rider's map → arrive → enter rider's OTP → complete.
@@ -74,6 +74,7 @@ Open http://localhost:3000.
 | `MONGODB_URI` | [MongoDB Atlas](https://www.mongodb.com/atlas) (free M0 cluster) → Connect → Drivers. In Network Access allow `0.0.0.0/0` for Vercel. |
 | `JWT_SECRET` | Any long random string |
 | `ADMIN_EMAIL` | The email that should become admin |
+| `ADMIN_SETUP_TOKEN` | A private long random token required to register the admin email |
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | [Razorpay Dashboard](https://dashboard.razorpay.com/app/website-app-settings/api-keys) → API Keys. Use test-mode keys locally; keep the secret server-side. |
 | `GEMINI_API_KEY` | [Google AI Studio](https://aistudio.google.com/app/apikey) → create an API key. Chat messages are sent to Gemini; the assistant cannot access ride/account records. Keep the key server-side. |
 | `ZEGO_APP_ID`, `ZEGO_SERVER_SECRET` | [ZEGOCLOUD console](https://console.zegocloud.com) → create a project (Video Call / UIKit) → App ID and ServerSecret |
