@@ -14,7 +14,7 @@
     "jose": "^5.9.6",
     "leaflet": "^1.9.4",
     "mongoose": "^8.9.5",
-    "next": "15.3.3",
+    "next": "15.3.9",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
@@ -27,7 +27,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "15.3.3",
+    "eslint-config-next": "15.3.9",
     "mongodb-memory-server": "^10.1.4",
     "tailwindcss": "^4",
     "typescript": "^5"
