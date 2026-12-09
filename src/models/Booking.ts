@@ -11,6 +11,9 @@ export const BOOKING_STATUSES = [
 ] as const;
 export type BookingStatus = (typeof BOOKING_STATUSES)[number];
 
+export const PAYMENT_STATUSES = ["unpaid", "pending", "paid"] as const;
+export type PaymentStatus = (typeof PAYMENT_STATUSES)[number];
+
 const PlaceSchema = new Schema(
   {
     address: { type: String, required: true },
@@ -36,6 +39,10 @@ const BookingSchema = new Schema(
     status: { type: String, enum: BOOKING_STATUSES, default: "requested", index: true },
     cancelledBy: { type: String, default: null },
     rating: { type: Number, min: 1, max: 5, default: null },
+    paymentStatus: { type: String, enum: PAYMENT_STATUSES, default: "unpaid" },
+    paymentOrderId: { type: String, default: null },
+    paymentId: { type: String, default: null },
+    paymentPaidAt: { type: Date, default: null },
     acceptedAt: Date,
     startedAt: Date,
     completedAt: Date,

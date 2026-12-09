@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "GoRide – Vehicle Booking",
-  description: "Book bikes, autos and cars with live map tracking. Drivers verified by video KYC.",
+  title: "RYDEX – Vehicle Booking",
+  description: "Book bikes, autos and cars with live road-map tracking and verified driver partners.",
 };
 
 export default function RootLayout({

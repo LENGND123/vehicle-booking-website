@@ -54,67 +54,95 @@ export default function AdminKycPage({ params }: { params: Promise<{ id: string 
   if (!d) return <p className="text-gray-500">Loading…</p>;
 
   return (
-    <div className="space-y-4">
-      <Link href="/admin" className="text-sm text-blue-600">
-        ← Back to admin
-      </Link>
-      <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
+          <Link href="/admin" className="text-xs font-semibold uppercase tracking-[0.12em] text-gray-500 transition hover:text-gray-950">
+            ← Admin dashboard
+          </Link>
+          <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">Driver verification.</h1>
+          <p className="mt-2 text-sm text-gray-600">Review identity and vehicle documents before making a decision.</p>
+        </div>
+        <StatusBadge status={d.kycStatus} />
+      </div>
+      <div className="grid gap-5 xl:grid-cols-[1fr_380px]">
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm font-bold">Live verification call</p>
+              <p className="mt-1 text-xs text-gray-500">Confirm the driver&apos;s identity and documents on camera.</p>
+            </div>
+            {inCall && <span className="inline-flex items-center gap-2 text-xs font-semibold text-gray-600"><span className="h-2 w-2 animate-pulse rounded-full bg-green-500" /> In call</span>}
+          </div>
           {inCall ? (
             <KycCall driverId={id} onLeave={() => setInCall(false)} />
           ) : (
-            <div className="card flex h-[560px] flex-col items-center justify-center gap-3 text-center">
-              <p className="text-5xl">🎥</p>
-              <p className="text-gray-600">Join the video call with {d.user.name} to verify their documents.</p>
-              <button className="btn-primary px-6 py-3" onClick={() => setInCall(true)}>
-                Join KYC call
+            <div className="flex h-[420px] flex-col items-center justify-center gap-4 rounded-[1.75rem] border border-gray-200 bg-[#111311] px-6 text-center text-white sm:h-[560px]">
+              <span className="grid h-16 w-16 place-items-center rounded-full bg-white/10 text-3xl">⌕</span>
+              <div>
+                <h2 className="text-xl font-bold">Start the verification call</h2>
+                <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-gray-300">
+                  Join {d.user.name} in their secure KYC room to check their identity and vehicle documents.
+                </p>
+              </div>
+              <button className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-gray-950 transition hover:bg-gray-200" onClick={() => setInCall(true)}>
+                Join video call <span className="ml-2">↗</span>
               </button>
             </div>
           )}
         </div>
 
         <div className="space-y-4">
-          <div className="card space-y-2">
+          <div className="card space-y-3">
             <div className="flex items-center justify-between">
-              <h1 className="text-lg font-bold">{d.user.name}</h1>
-              <StatusBadge status={d.kycStatus} />
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-gray-500">Applicant</p>
+                <h2 className="mt-1 text-lg font-bold">{d.user.name}</h2>
+              </div>
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-gray-100 text-sm font-bold text-gray-700">
+                {d.user.name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("").toUpperCase()}
+              </span>
             </div>
             <p className="text-sm text-gray-600">
               {d.user.email}
               <br />
               {d.user.phone}
             </p>
-            <dl className="grid grid-cols-2 gap-y-1 border-t pt-2 text-sm">
+            <dl className="grid grid-cols-[90px_1fr] gap-y-2 border-t border-gray-100 pt-3 text-sm">
               <dt className="text-gray-500">Vehicle</dt>
-              <dd>
-                {VEHICLES[d.vehicleType].icon} {d.vehicleModel}
-              </dd>
+              <dd className="font-medium">{VEHICLES[d.vehicleType].icon} {d.vehicleModel}</dd>
               <dt className="text-gray-500">Number</dt>
-              <dd className="font-mono">{d.vehicleNumber}</dd>
+              <dd className="break-all font-mono text-xs">{d.vehicleNumber}</dd>
               <dt className="text-gray-500">Licence</dt>
-              <dd className="font-mono">{d.licenseNumber}</dd>
+              <dd className="break-all font-mono text-xs">{d.licenseNumber}</dd>
             </dl>
           </div>
 
-          <div className="card space-y-3">
-            <p className="font-semibold">Checklist</p>
+          <div className="card space-y-4">
+            <div>
+              <p className="font-bold">Verification checklist</p>
+              <p className="mt-1 text-xs text-gray-500">Confirm every item before approving this driver.</p>
+            </div>
             {CHECKS.map((c, i) => (
-              <label key={c} className="flex items-start gap-2 text-sm">
+              <label key={c} className="flex cursor-pointer items-start gap-3 text-sm leading-5 text-gray-700">
                 <input
                   type="checkbox"
-                  className="mt-0.5"
+                  className="mt-0.5 h-4 w-4 accent-gray-950"
                   checked={checked[i]}
                   onChange={() => setChecked(checked.map((v, j) => (j === i ? !v : v)))}
                 />
                 {c}
               </label>
             ))}
-            <textarea className="input" rows={2} placeholder="Note (required if rejecting)" value={note} onChange={(e) => setNote(e.target.value)} />
+            <label className="block space-y-1.5 text-sm font-medium text-gray-700">
+              Review note
+              <textarea className="input" rows={2} placeholder="Required if rejecting" value={note} onChange={(e) => setNote(e.target.value)} />
+            </label>
             <div className="grid grid-cols-2 gap-2">
-              <button className="btn-danger" disabled={busy} onClick={() => decide("rejected")}>
+              <button className="btn-danger rounded-full" disabled={busy} onClick={() => decide("rejected")}>
                 Reject
               </button>
-              <button className="btn-success" disabled={busy || !checked.every(Boolean)} onClick={() => decide("approved")}>
+              <button className="btn-primary rounded-full" disabled={busy || !checked.every(Boolean)} onClick={() => decide("approved")}>
                 Approve
               </button>
             </div>

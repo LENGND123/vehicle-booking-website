@@ -14,7 +14,14 @@ export const GET = handler(async () => {
     filter = { driver: driver?._id ?? null };
   }
   const list = await Booking.find(filter).sort({ createdAt: -1 }).limit(50).select("-route");
-  return ok({ bookings: list.map((b) => ({ ...b.toObject(), otp: undefined })) });
+  return ok({
+    bookings: list.map((b) => ({
+      ...b.toObject(),
+      otp: undefined,
+      paymentOrderId: undefined,
+      paymentId: undefined,
+    })),
+  });
 });
 
 // Rider books a ride. Price is worked out here, never trusted from the browser.

@@ -40,24 +40,32 @@ export default function DriverPage() {
 
   if (driver.kycStatus !== "approved") {
     return (
-      <div className="mx-auto max-w-xl space-y-4">
+      <div className="mx-auto max-w-3xl space-y-6">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gray-500">Driver partner</p>
+          <h1 className="mt-1 text-3xl font-black tracking-tight sm:text-4xl">Get ready to drive.</h1>
+          <p className="mt-2 text-sm text-gray-600">Add your vehicle details and complete a quick video verification.</p>
+        </div>
         <VehicleCard driver={driver} onEdit={() => setEditing(true)} />
-        <div className="card space-y-3">
+        <div className="card space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold">Video KYC</h2>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-gray-500">Next step</p>
+              <h2 className="mt-1 text-lg font-bold">Video verification</h2>
+            </div>
             <StatusBadge status={driver.kycStatus} />
           </div>
           {driver.kycStatus === "rejected" && driver.kycNote && (
-            <p className="rounded-lg bg-red-50 p-3 text-sm text-red-800">Reason: {driver.kycNote}</p>
+            <p className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">Review note: {driver.kycNote}</p>
           )}
-          <p className="text-sm text-gray-600">
-            Before you can take rides, a GoRide officer verifies you on a short video call. Keep your driving licence and
+          <p className="max-w-2xl text-sm leading-6 text-gray-600">
+            Before you can take rides, a RYDEX officer verifies you on a short video call. Keep your driving licence and
             vehicle RC ready, and sit in a well-lit place.
           </p>
-          <Link href="/driver/kyc" className="btn-primary w-full py-3">
+          <Link href="/driver/kyc" className="btn-primary w-full rounded-full py-3">
             {driver.kycStatus === "pending" ? "Rejoin KYC call" : "Start Video KYC"}
           </Link>
-          <button className="btn-secondary w-full" onClick={load}>
+          <button className="w-full py-2 text-sm font-medium text-gray-500 transition hover:text-gray-950" onClick={load}>
             Refresh status
           </button>
         </div>
@@ -71,13 +79,14 @@ export default function DriverPage() {
 function VehicleCard({ driver, onEdit }: { driver: Driver; onEdit?: () => void }) {
   return (
     <div className="card flex items-center gap-4">
-      <span className="text-4xl">{VEHICLES[driver.vehicleType].icon}</span>
+      <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gray-100 text-3xl">{VEHICLES[driver.vehicleType].icon}</span>
       <div className="flex-1">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-gray-500">{VEHICLES[driver.vehicleType].label}</p>
         <p className="font-semibold">{driver.vehicleModel}</p>
         <p className="font-mono text-sm text-gray-600">{driver.vehicleNumber}</p>
       </div>
       {onEdit && (
-        <button className="text-sm font-medium text-blue-600" onClick={onEdit}>
+        <button className="rounded-full border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 transition hover:border-gray-400 hover:text-gray-950" onClick={onEdit}>
           Edit
         </button>
       )}
@@ -109,26 +118,42 @@ function Onboarding({ initial, onSaved }: { initial: Driver | null; onSaved: () 
   }
 
   return (
-    <form onSubmit={submit} className="card mx-auto max-w-xl space-y-4">
-      <h1 className="text-2xl font-bold">Your vehicle</h1>
-      <div className="grid grid-cols-4 gap-2">
+    <form onSubmit={submit} className="card mx-auto max-w-2xl space-y-5">
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gray-500">Driver partner</p>
+        <h1 className="mt-1 text-3xl font-black tracking-tight">Tell us what you drive.</h1>
+        <p className="mt-2 text-sm text-gray-600">Your vehicle details help riders know who is picking them up.</p>
+      </div>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {VEHICLE_TYPES.map((t) => (
           <button
             type="button"
             key={t}
             onClick={() => setForm({ ...form, vehicleType: t })}
-            className={`rounded-xl border p-3 text-center ${form.vehicleType === t ? "border-blue-600 bg-blue-50" : "border-gray-200"}`}
+            aria-pressed={form.vehicleType === t}
+            className={`rounded-2xl border p-4 text-center transition ${form.vehicleType === t ? "border-gray-950 bg-gray-50 ring-1 ring-gray-950" : "border-gray-200 hover:border-gray-400"}`}
           >
             <div className="text-3xl">{VEHICLES[t].icon}</div>
-            <div className="text-xs font-semibold">{VEHICLES[t].label}</div>
+            <div className="mt-1 text-xs font-semibold">{VEHICLES[t].label}</div>
           </button>
         ))}
       </div>
-      <input className="input" placeholder="Vehicle model (e.g. Maruti Swift)" value={form.vehicleModel} onChange={(e) => setForm({ ...form, vehicleModel: e.target.value })} required />
-      <input className="input uppercase" placeholder="Vehicle number (e.g. DL01AB1234)" value={form.vehicleNumber} onChange={(e) => setForm({ ...form, vehicleNumber: e.target.value })} required />
-      <input className="input uppercase" placeholder="Driving licence number" value={form.licenseNumber} onChange={(e) => setForm({ ...form, licenseNumber: e.target.value })} required />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="space-y-1.5 text-sm font-medium text-gray-700">
+          Vehicle model
+          <input className="input" placeholder="e.g. Maruti Swift" value={form.vehicleModel} onChange={(e) => setForm({ ...form, vehicleModel: e.target.value })} required />
+        </label>
+        <label className="space-y-1.5 text-sm font-medium text-gray-700">
+          Vehicle number
+          <input className="input uppercase" placeholder="e.g. DL01AB1234" value={form.vehicleNumber} onChange={(e) => setForm({ ...form, vehicleNumber: e.target.value })} required />
+        </label>
+        <label className="space-y-1.5 text-sm font-medium text-gray-700 sm:col-span-2">
+          Driving licence number
+          <input className="input uppercase" placeholder="Enter your licence number" value={form.licenseNumber} onChange={(e) => setForm({ ...form, licenseNumber: e.target.value })} required />
+        </label>
+      </div>
       {error && <p className="text-sm text-red-600">{error}</p>}
-      <button className="btn-primary w-full" disabled={busy}>
+      <button className="btn-primary w-full rounded-full py-3" disabled={busy}>
         {busy ? "Saving…" : "Save and continue to KYC"}
       </button>
     </form>
@@ -206,24 +231,54 @@ function Dashboard({ driver, activeId, reload, onEdit }: { driver: Driver; activ
   if (activeId) return <ActiveRide id={activeId} driver={driver} startPos={pos} onDone={reload} />;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[400px_1fr]">
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gray-500">Driver partner</p>
+          <h1 className="mt-1 text-3xl font-black tracking-tight sm:text-4xl">Your dashboard.</h1>
+          <p className="mt-2 text-sm text-gray-600">Manage your availability and nearby ride requests.</p>
+        </div>
+        <span className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-2 text-xs font-semibold text-gray-700">
+          <span className={`h-2 w-2 rounded-full ${online ? "bg-green-500" : "bg-gray-400"}`} />
+          KYC verified
+        </span>
+      </div>
+      <div className="grid gap-5 lg:grid-cols-[380px_1fr]">
       <div className="space-y-4">
         <VehicleCard driver={driver} onEdit={onEdit} />
         <button
           onClick={toggle}
-          className={`w-full rounded-2xl p-5 text-left text-white shadow ${online ? "bg-green-600" : "bg-gray-800"}`}
+          className={`w-full rounded-2xl p-5 text-left shadow-lg transition ${online ? "bg-gray-950 text-white hover:bg-gray-800" : "border border-gray-200 bg-white text-gray-950 hover:border-gray-400"}`}
         >
-          <p className="text-xl font-bold">{online ? "You're online" : "You're offline"}</p>
-          <p className="text-sm opacity-80">{online ? "Tap to go offline" : "Tap to go online and get ride requests"}</p>
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="text-lg font-bold">{online ? "You're online" : "You're offline"}</p>
+              <p className={`mt-1 text-sm ${online ? "text-gray-300" : "text-gray-500"}`}>
+                {online ? "Tap to stop receiving requests" : "Go online to receive nearby ride requests"}
+              </p>
+            </div>
+            <span className={`relative h-7 w-12 shrink-0 rounded-full p-1 transition ${online ? "bg-green-500" : "bg-gray-300"}`}>
+              <span className={`block h-5 w-5 rounded-full bg-white shadow transition-transform ${online ? "translate-x-5" : ""}`} />
+            </span>
+          </div>
         </button>
-        {online && gpsError && <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">{gpsError}</p>}
+        {online && gpsError && <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{gpsError}</p>}
 
         {online && (
           <div className="space-y-3">
-            <h2 className="font-semibold">Ride requests</h2>
-            {requests.length === 0 && <p className="text-sm text-gray-500">Waiting for riders nearby…</p>}
+            <div className="flex items-center justify-between">
+              <h2 className="font-bold tracking-tight">Nearby requests</h2>
+              <span className="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-semibold text-gray-600">{requests.length}</span>
+            </div>
+            {requests.length === 0 && (
+              <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-6 text-center">
+                <span className="text-3xl">⌖</span>
+                <p className="mt-2 text-sm font-semibold">Waiting for a nearby ride</p>
+                <p className="mt-1 text-xs text-gray-500">New requests will appear here automatically.</p>
+              </div>
+            )}
             {requests.map((r) => (
-              <div key={r._id} className="card space-y-2">
+              <div key={r._id} className="card space-y-3">
                 <div className="flex justify-between">
                   <span className="text-xl font-bold">{rupees(r.fare)}</span>
                   <span className="text-sm text-gray-500">
@@ -236,7 +291,7 @@ function Dashboard({ driver, activeId, reload, onEdit }: { driver: Driver; activ
                 <p className="truncate text-sm">
                   <span className="text-red-600">●</span> {r.drop.address}
                 </p>
-                <button className="btn-success w-full" onClick={() => accept(r._id)}>
+                <button className="btn-primary w-full rounded-full" onClick={() => accept(r._id)}>
                   Accept ride
                 </button>
               </div>
@@ -244,12 +299,29 @@ function Dashboard({ driver, activeId, reload, onEdit }: { driver: Driver; activ
           </div>
         )}
       </div>
-      <MapView
-        driver={pos}
-        driverIcon={VEHICLES[driver.vehicleType].icon}
-        onMapClick={online ? (p) => sendLocation(p, true) : undefined}
-        className="h-[70vh] w-full rounded-2xl shadow-sm"
-      />
+      <div className="relative min-h-[480px] overflow-hidden rounded-[1.75rem] border border-gray-200 bg-[#eeefec] shadow-sm lg:min-h-[680px]">
+        <MapView
+          driver={pos}
+          driverIcon={VEHICLES[driver.vehicleType].icon}
+          onMapClick={online ? (p) => sendLocation(p, true) : undefined}
+          className="h-[60vh] min-h-[480px] w-full lg:h-[680px]"
+        />
+        <div className="pointer-events-none absolute left-4 right-4 top-4 flex items-start justify-between gap-3 sm:left-5 sm:right-5 sm:top-5">
+          <div className="rounded-2xl bg-white/95 px-4 py-3 shadow-lg backdrop-blur">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-gray-500">Driver map</p>
+            <p className="mt-1 text-sm font-semibold">{pos ? "Location updated" : "Waiting for your location"}</p>
+          </div>
+          <span className="rounded-full bg-gray-950 px-3 py-2 text-xs font-semibold text-white shadow-lg">
+            {online ? "Available" : "Offline"}
+          </span>
+        </div>
+        {online && (
+          <div className="pointer-events-none absolute bottom-4 left-4 rounded-xl bg-white/95 px-3 py-2 text-xs text-gray-600 shadow-md backdrop-blur sm:bottom-5 sm:left-5">
+            Click the map to set your location
+          </div>
+        )}
+      </div>
+      </div>
     </div>
   );
 }
@@ -330,39 +402,46 @@ function ActiveRide({ id, driver, startPos, onDone }: { id: string; driver: Driv
   if (!b) return <p className="text-gray-500">Loading ride…</p>;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[400px_1fr]">
+    <div className="grid gap-5 lg:grid-cols-[380px_1fr]">
       <div className="space-y-4">
         <div className="card space-y-3">
           <div className="flex items-center justify-between">
-            <h1 className="text-lg font-bold">Current ride</h1>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-gray-500">Driver partner</p>
+              <h1 className="mt-1 text-lg font-bold tracking-tight">Current ride</h1>
+            </div>
             <StatusBadge status={b.status} />
           </div>
           {b.rider && (
-            <div className="flex items-center justify-between rounded-xl bg-gray-50 p-3">
+            <div className="flex items-center justify-between rounded-2xl bg-gray-50 p-3">
               <div>
                 <p className="font-semibold">{b.rider.name}</p>
                 <p className="text-xs text-gray-500">Rider</p>
               </div>
               {b.rider.phone && (
-                <a className="btn-secondary" href={`tel:${b.rider.phone}`}>
+                <a className="btn-secondary rounded-full" href={`tel:${b.rider.phone}`}>
                   📞 Call
                 </a>
               )}
             </div>
           )}
-          <p className="text-sm">
-            <span className="text-green-600">●</span> {b.pickup.address}
-          </p>
-          <p className="text-sm">
-            <span className="text-red-600">●</span> {b.drop.address}
-          </p>
-          <div className="flex justify-between border-t pt-3">
+          <div className="relative space-y-3 py-1 before:absolute before:left-[7px] before:top-3 before:h-[calc(100%-1.5rem)] before:border-l before:border-dashed before:border-gray-300">
+            <p className="relative flex gap-3 text-sm leading-5">
+              <span className="mt-1 h-3.5 w-3.5 shrink-0 rounded-full border-4 border-gray-950 bg-white" />
+              {b.pickup.address}
+            </p>
+            <p className="relative flex gap-3 text-sm leading-5">
+              <span className="mt-1 h-3.5 w-3.5 shrink-0 rounded-[4px] bg-gray-950 ring-2 ring-white" />
+              {b.drop.address}
+            </p>
+          </div>
+          <div className="flex justify-between border-t border-gray-100 pt-3">
             <span className="text-sm text-gray-600">{b.distanceKm} km</span>
             <span className="text-lg font-bold">Collect {rupees(b.fare)}</span>
           </div>
 
           {b.status === "accepted" && (
-            <button className="btn-primary w-full py-3" onClick={() => act("arrive")}>
+            <button className="btn-primary w-full rounded-full py-3" onClick={() => act("arrive")}>
               I&apos;ve arrived at pickup
             </button>
           )}
@@ -376,13 +455,13 @@ function ActiveRide({ id, driver, startPos, onDone }: { id: string; driver: Driv
                 value={otp}
                 onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
               />
-              <button className="btn-success w-full py-3" disabled={otp.length !== 4} onClick={() => act("start")}>
+              <button className="btn-primary w-full rounded-full py-3" disabled={otp.length !== 4} onClick={() => act("start")}>
                 Start ride
               </button>
             </div>
           )}
           {b.status === "ongoing" && (
-            <button className="btn-success w-full py-3" onClick={() => act("complete")}>
+            <button className="btn-primary w-full rounded-full py-3" onClick={() => act("complete")}>
               Complete ride
             </button>
           )}
@@ -393,8 +472,11 @@ function ActiveRide({ id, driver, startPos, onDone }: { id: string; driver: Driv
           )}
         </div>
 
-        <div className="card space-y-2">
-          <p className="text-sm font-semibold">Location sharing</p>
+        <div className="card space-y-3">
+          <div>
+            <p className="text-sm font-semibold">Location sharing</p>
+            <p className="mt-1 text-xs text-gray-500">Choose how your position appears to the rider.</p>
+          </div>
           <div className="grid grid-cols-2 gap-2 rounded-xl bg-gray-100 p-1 text-sm">
             {(["gps", "simulate"] as const).map((m) => (
               <button key={m} onClick={() => setMode(m)} className={`rounded-lg py-1.5 font-medium ${mode === m ? "bg-white shadow" : "text-gray-600"}`}>
@@ -408,14 +490,25 @@ function ActiveRide({ id, driver, startPos, onDone }: { id: string; driver: Driv
           </p>
         </div>
       </div>
-      <MapView
-        pickup={b.pickup}
-        drop={b.drop}
-        route={b.route}
-        driver={pos}
-        driverIcon={VEHICLES[driver.vehicleType].icon}
-        className="h-[75vh] w-full rounded-2xl shadow-sm"
-      />
+      <div className="relative min-h-[480px] overflow-hidden rounded-[1.75rem] border border-gray-200 bg-[#eeefec] shadow-sm lg:min-h-[680px]">
+        <MapView
+          pickup={b.pickup}
+          drop={b.drop}
+          route={b.route}
+          driver={pos}
+          driverIcon={VEHICLES[driver.vehicleType].icon}
+          className="h-[60vh] min-h-[480px] w-full lg:h-[680px]"
+        />
+        <div className="pointer-events-none absolute left-4 right-4 top-4 flex items-start justify-between gap-3 sm:left-5 sm:right-5 sm:top-5">
+          <div className="rounded-2xl bg-white/95 px-4 py-3 shadow-lg backdrop-blur">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-gray-500">Live trip</p>
+            <p className="mt-1 text-sm font-semibold">{b.status === "ongoing" ? "Heading to drop-off" : "Heading to pickup"}</p>
+          </div>
+          <span className="rounded-full bg-gray-950 px-3 py-2 text-xs font-semibold text-white shadow-lg">
+            {b.distanceKm} km
+          </span>
+        </div>
+      </div>
     </div>
   );
 }

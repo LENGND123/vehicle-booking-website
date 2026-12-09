@@ -2,9 +2,9 @@ import { STATUS_TEXT } from "@/lib/client";
 
 const COLORS: Record<string, string> = {
   requested: "bg-amber-100 text-amber-800",
-  accepted: "bg-blue-100 text-blue-800",
-  arrived: "bg-indigo-100 text-indigo-800",
-  ongoing: "bg-violet-100 text-violet-800",
+  accepted: "bg-gray-200 text-gray-800",
+  arrived: "bg-gray-300 text-gray-900",
+  ongoing: "bg-gray-950 text-white",
   completed: "bg-green-100 text-green-800",
   cancelled: "bg-gray-200 text-gray-700",
   not_started: "bg-gray-200 text-gray-700",

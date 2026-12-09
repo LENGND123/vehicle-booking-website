@@ -14,8 +14,9 @@ export async function bookingView(b: AnyBooking, session: Session) {
     b.driver ? Driver.findById(b.driver).populate<{ user: { name: string; phone: string } }>("user", "name phone").lean() : null,
   ]);
   const obj = b.toObject();
+  const safeObj = { ...obj, paymentOrderId: undefined, paymentId: undefined };
   return {
-    ...obj,
+    ...safeObj,
     _id: String(b._id),
     otp: session.role === "user" ? obj.otp : undefined,
     rider: rider ? { name: rider.name, phone: rider.phone } : null,

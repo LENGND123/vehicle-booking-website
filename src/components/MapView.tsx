@@ -85,7 +85,7 @@ export default function MapView({ pickup, drop, driver, driverIcon = "🚗", rou
     layers.current.route?.remove();
     delete layers.current.route;
     if (route && route.length > 1) {
-      layers.current.route = lib.polyline(route as [number, number][], { color: "#2563eb", weight: 5, opacity: 0.8 }).addTo(m);
+      layers.current.route = lib.polyline(route as [number, number][], { color: "#171a17", weight: 5, opacity: 0.8 }).addTo(m);
     }
 
     // Re-fit the view only when the set of fixed points changes, not on every driver move.
