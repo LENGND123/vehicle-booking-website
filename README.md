@@ -2,6 +2,17 @@
 
 A full-stack ride booking app (bike / auto / car / SUV), built with **Next.js 15, MongoDB, Leaflet maps and ZEGOCLOUD video KYC**.
 
+## Video walkthroughs
+
+The public `/tutorials` page embeds all four videos in the original series, in viewing order:
+
+1. [Part 1: Vehicle booking, live maps and video KYC](https://www.youtube.com/watch?v=-SyETcbYFC4)
+2. [Part 2: Vehicle booking continuation](https://www.youtube.com/watch?v=hMQdreOTHJ0)
+3. [Part 3: Map tracking and video KYC](https://www.youtube.com/watch?v=buyWEYAe7Ck)
+4. [Part 4: Map tracking and deployment](https://www.youtube.com/watch?v=2t4ccCcxExU)
+
+The videos are hosted by their YouTube creator and played through YouTube embeds. The app's booking, KYC and deployment still require the environment variables listed below.
+
 ## Features
 
 **Riders**
