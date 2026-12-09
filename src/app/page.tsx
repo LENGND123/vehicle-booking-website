@@ -100,6 +100,14 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <section className="flex flex-wrap items-center justify-between gap-5 rounded-[2rem] border border-green-200 bg-green-50 p-6 sm:p-8">
+        <div className="max-w-xl">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-green-700">Watch the build</p>
+          <h2 className="mt-2 text-2xl font-bold tracking-tight">Four videos, one complete walkthrough.</h2>
+          <p className="mt-2 text-sm leading-6 text-gray-600">Follow the booking website tutorial series, from the first screen to map tracking and deployment.</p>
+        </div>
+        <Link href="/tutorials" className="btn-primary rounded-full px-6 py-3">Watch all four videos ↗</Link>
+      </section>
 
       <section className="space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
